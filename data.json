@@ -109,7 +109,7 @@
   },
   {
     "answer": "La Grande Arche de la Défense (Arch of the Defense) / Johan Otto Von Spreckelsen, Erik Reitzel, Paul Andreu / Paris, France",
-    "days": [5, 309, 845],
+    "days": [5, 309, 845, 1614],
     "copyrights": [
       {
         "*": "wikiarquitectura"
@@ -5705,7 +5705,7 @@
   },
   {
     "answer": "Centre Pompidou Metz / Shigeru Ban, Jean De Gastines, Gumuchdjian Architects / Metz, France",
-    "days": [375, 957],
+    "days": [375, 957, 1621],
     "copyrights": [
       {
         "1": "Christian Ries (wikimedia)",
@@ -5980,7 +5980,7 @@
   },
   {
     "answer": "Helsinki Central Library Oodi / ALA Architects / Helsinki, Finland",
-    "days": [403, 893, 1021],
+    "days": [403, 893, 1021, 1620],
     "copyrights": [
       {
         "*": "Tuomas Uusheimo"
@@ -6417,7 +6417,7 @@
   },
   {
     "answer": "Whitney Museum of American Art / Renzo Piano Building Workshop, Cooper Robertson / 99 Gansevoort Street, New York, United States of America (USA)",
-    "days": [458, 1022],
+    "days": [458, 1022, 1624],
     "copyrights": [
       {
         "3": "Courtesy of the Architect",
@@ -6661,7 +6661,7 @@
   },
   {
     "answer": "Rijksmuseum / Pierre Cuypers, Antonio Cruz, Antonio Ortiz (Cruz y Ortiz), Jean-Michel Wilmotte / Museum Square, Amsterdam, Netherlands",
-    "days": [483, 1012],
+    "days": [483, 1012, 1623],
     "copyrights": [
       {
         "1": "Jannes Linders",
@@ -6693,7 +6693,7 @@
   },
   {
     "answer": "Gateshead Millennium Bridge (The Blinking or Winking Eye Bridge) / Wilkinson Eyre, Gifford Graham & Partners / Gateshead, United Kingdom (UK)",
-    "days": [487, 987],
+    "days": [487, 987, 1616],
     "copyrights": [
       {
         "1": "James Cridland (wikimedia)",
@@ -6800,7 +6800,7 @@
   },
   {
     "answer": "Westminster Abbey (The Collegiate Church of Saint Peter at Westminster) / Westminster, London, United Kingdom (UK)",
-    "days": [503, 935],
+    "days": [503, 935, 1622],
     "copyrights": [
       {
         "1": "ChrisVTG Photography (wikimedia)",
@@ -8762,7 +8762,7 @@
   },
   {
     "answer": "Libertad Palace (Palacio Libertad, Kirchner Cultural Centre) / Norbert Maillart / Buenos Aires, Argentina",
-    "days": [733],
+    "days": [733, 1618],
     "copyrights": [
       {
         "1": "Blmurch (wikimedia)",
@@ -9958,7 +9958,7 @@
   },
   {
     "answer": "Erdene Zuu Monastery / Abtai Sain Khan / Kharkhorin, Övörkhangai Province, Mongolia",
-    "days": [912],
+    "days": [912, 1615],
     "copyrights": [
       {
         "3": "Marcin Konsek (wikimedia)",
@@ -10009,7 +10009,7 @@
   },
   {
     "answer": "Tanghalang Pambansa (National Theater of Performing Arts) / Leandro Valencia Locsin / Manila, Philippines",
-    "days": [918],
+    "days": [918, 1619],
     "copyrights": [
       {
         "1": "Nixenzo (wikimedia)",
@@ -10600,7 +10600,7 @@
   },
   {
     "answer": "NürnbergMesse Hall 3A & 3C / Zaha Hadid / Nuremberg, Germany",
-    "days": [1001],
+    "days": [1001, 1617],
     "copyrights": [
       {
         "*": "Heiko Stahl"

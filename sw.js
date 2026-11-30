@@ -8,11 +8,11 @@
 //
 // The version and the list of files to precache are filled in at build time.
 
-const VERSION = "f3303b822851";
+const VERSION = "8ea7f6ffd777";
 const SHELL = `shell-${VERSION}`;
 const DATA = "data-v1";
 const PICTURES = "pictures-v1";
-const PRECACHE = ["/","/site.webmanifest","/android-chrome-192x192.png","/assets/AboutPage-BV_suCl6.css","/assets/AboutPage-CVckH0An.js","/assets/AccountPage-BQRXyA87.js","/assets/AccountPage-nAKGu7ys.css","/assets/ArcadePage-DxJUMrUJ.js","/assets/ArcadePage-E687b8ou.css","/assets/ChallengesPage-CDOzPWP6.css","/assets/ChallengesPage-CSTnhasJ.js","/assets/ReplayPage-CV7Aklzj.css","/assets/ReplayPage-DM9HcWdo.js","/assets/ScorePage-BDeXxNXA.css","/assets/ScorePage-CUoBM88T.js","/assets/_plugin-vue_export-helper-BuEK0nld.js","/assets/index-Dn1qpijd.js","/assets/index-sAMjqEBV.css","/assets/recommendations-BgIX9gjC.js","/assets/vue-CnbYgEo1.js"];
+const PRECACHE = ["/","/site.webmanifest","/android-chrome-192x192.png","/assets/AboutPage-BV_suCl6.css","/assets/AboutPage-CjvIyoKs.js","/assets/AccountPage-BEseNORz.js","/assets/AccountPage-nAKGu7ys.css","/assets/ArcadePage-C5R1FxPb.js","/assets/ArcadePage-E687b8ou.css","/assets/ChallengesPage-BcCYWDY1.js","/assets/ChallengesPage-CDOzPWP6.css","/assets/ReplayPage-CV7Aklzj.css","/assets/ReplayPage-YIamdS4T.js","/assets/ScorePage-BDeXxNXA.css","/assets/ScorePage-BPe3AEAY.js","/assets/_plugin-vue_export-helper-BuEK0nld.js","/assets/index-ChX4oJAK.js","/assets/index-sAMjqEBV.css","/assets/recommendations-BgIX9gjC.js","/assets/vue-CnbYgEo1.js"];
 const MAX_PICTURES = 120;
 const NETWORK_TIMEOUT = 4000;
 // Our files are the same for everyone: a Vary header (some servers send

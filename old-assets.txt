@@ -1,8 +1,15 @@
+1796075528 assets/AboutPage-CVckH0An.js
 1796026368 assets/AboutPage-CtNm8oDB.js
+1796075528 assets/AccountPage-BQRXyA87.js
 1796026368 assets/AccountPage-g1B4nX7o.js
 1796026368 assets/ArcadePage-CRgcxiXK.js
+1796075528 assets/ArcadePage-DxJUMrUJ.js
+1796075528 assets/ChallengesPage-CSTnhasJ.js
 1796026368 assets/ChallengesPage-CXvfkwty.js
 1796026368 assets/ReplayPage--xAfD-Nh.js
+1796075528 assets/ReplayPage-DM9HcWdo.js
 1796026368 assets/ScorePage-C26LNAQ9.js
+1796075528 assets/ScorePage-CUoBM88T.js
 1796026368 assets/index-CMb8Rx6u.js
+1796075528 assets/index-Dn1qpijd.js
 1796026368 assets/vue-B-X9NeMq.js
