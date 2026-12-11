@@ -21,7 +21,7 @@
   },
   "dependencies": {
     "@sentry/browser": "11.20.0",
-    "vue": "3.5.46"
+    "vue": "3.5.47"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
