@@ -33,7 +33,7 @@
     "@vue/tsconfig": "0.9.1",
     "axios": "1.22.0",
     "eslint": "10.16.0",
-    "eslint-plugin-vue": "10.12.1",
+    "eslint-plugin-vue": "10.13.0",
     "prettier": "3.10.2",
     "rollup-plugin-visualizer": "7.3.0",
     "typescript": "6.0.3",
