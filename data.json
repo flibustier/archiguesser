@@ -1,7 +1,7 @@
 [
   {
     "answer": "Eiffel Tower / Gustave Eiffel / Paris, France",
-    "days": [0, 100],
+    "days": [0, 100, 1638],
     "copyrights": [
       {
         "*": "wikiarquitectura"
@@ -2580,7 +2580,7 @@
   },
   {
     "answer": "Brussels Town Hall (Hôtel de ville de Bruxelles) / Jacques van Thienen, Jean Bornoy, G. Vander Broecke, Guillaume de Vogel, Jean van Ruysbroeck, Corneille van Nerven / Brussels, Belgium",
-    "days": [154, 966],
+    "days": [154, 966, 1636],
     "copyrights": [
       {
         "1": "EmDee (wikimedia)",
@@ -3921,7 +3921,7 @@
   },
   {
     "answer": "Wohnhaus Schlesisches Tor (Bonjour Tristesse) / Álvaro Siza Vieira, Peter Brinkert / Kreuzberg, Berlin, Germany",
-    "days": [241, 997],
+    "days": [241, 997, 1631],
     "copyrights": [
       {
         "1": "Humberto Marum (flickr)",
@@ -4856,7 +4856,7 @@
   },
   {
     "answer": "Papal Basilica of Saint Peter (San Pietro) / Michelangelo, Donato Bramante, Antonio da Sangallo the Younger, Giacomo Barozzi da Vignola, Giacomo della Porta, Carlo Maderno, Gian Lorenzo Bernini, Carlo Fontana / Vatican City",
-    "days": [307, 542, 908],
+    "days": [307, 542, 908, 1627],
     "copyrights": [
       {
         "1": "Dnalor 01 (wikimedia)",
@@ -5657,7 +5657,7 @@
   },
   {
     "answer": "Zarzuela’s Hippodrome / Eduardo Torroja, Carlos Arniches Moltó, Martín Domíngues Esteban / Madrid, Spain",
-    "days": [372, 1029],
+    "days": [372, 1029, 1633],
     "copyrights": [
       {
         "*": "Ana Amado"
@@ -5739,7 +5739,7 @@
   },
   {
     "answer": "Kiyomizu-dera (清水寺) / Kyoto, Japan",
-    "days": [379, 992],
+    "days": [379, 992, 1630],
     "copyrights": [
       {
         "2": "Martin Falbisoner (wikimedia)",
@@ -5898,7 +5898,7 @@
   },
   {
     "answer": "Fort Boyard / Génie Militaire Français / Île-d'Aix, France",
-    "days": [395, 945],
+    "days": [395, 945, 1628],
     "copyrights": [
       {
         "1": "Jebulon (wikimedia)",
@@ -6143,7 +6143,7 @@
   },
   {
     "answer": "Tower Bridge / Horace Jones / London, United Kingdom (UK)",
-    "days": [424, 943],
+    "days": [424, 943, 1634],
     "copyrights": [
       {
         "1": "L.S.&.P.Co.",
@@ -6579,7 +6579,7 @@
   },
   {
     "answer": "Sainte-Geneviève Library (Bibliothèque Sainte-Geneviève) / Henri Labrouste / Paris, France",
-    "days": [476, 952],
+    "days": [476, 952, 1635],
     "copyrights": [
       {
         "1": "Courtesy of the Architect",
@@ -6878,7 +6878,7 @@
   },
   {
     "answer": "Cologne Cathedral (Kölner Dom, Hohe Domkirche Sankt Petrus, Cathedral Church of Saint Peter) / Cologne, Germany",
-    "days": [511, 1034],
+    "days": [511, 1034, 1637],
     "copyrights": [
       {
         "1": "Yoceto (wikimedia)",
@@ -7441,7 +7441,7 @@
   },
   {
     "answer": "Het Schip (The Ship) / Michel de Klerk / Spaarndammerbuurt, Amsterdam, Netherlands",
-    "days": [589],
+    "days": [589, 1639],
     "copyrights": [
       {
         "1": "Niels O. Kellerman (wikimedia)",
@@ -9298,7 +9298,7 @@
   },
   {
     "answer": "Hobbiton Movie Set - Bagshot Row / Tilt Architects / Matamata, New Zealand",
-    "days": [816],
+    "days": [816, 1626],
     "copyrights": [
       {
         "4": "Courtesy of the Architect",
@@ -10439,7 +10439,7 @@
   },
   {
     "answer": "Tbilisi Public Service Hall / Studio Fuksas, Doriana Fuksas, Massimiliano Fuksas / Tbilisi, Georgia",
-    "days": [980],
+    "days": [980, 1629],
     "copyrights": [
       {
         "2": "Moreno Maggi",
@@ -10687,7 +10687,7 @@
   },
   {
     "answer": "Nová Scéna (New Stage) / Karel Prager / Prague, Czech Republic",
-    "days": [1017],
+    "days": [1017, 1632],
     "copyrights": [
       {
         "1": "Courtesy of the owner",
