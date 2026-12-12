@@ -1,7 +1,11 @@
 import data from "../src/assets/data.json" with { type: "json" };
 import dist from "../src/assets/data.dist.json" with { type: "json" };
+import config from "../src/config.json" with { type: "json" };
 
 import { format } from "prettier";
+
+import { nextFreeDay } from "./next-day.ts";
+
 const formatterConfig = {
   parser: "json",
   extends: ["plugin:prettier/recommended"],
@@ -15,7 +19,7 @@ if (Deno.args.length > 1) {
 }
 
 const link = Deno.args[0] || "";
-const nextDay = Math.max(0, ...data.flatMap(({ days }) => days)) + 1;
+const nextDay = nextFreeDay(data, config.SKIPPED_DAYS);
 
 const dayData = {
   ...dist,

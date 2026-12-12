@@ -25,6 +25,8 @@ import {
   parseTarget,
   rankFiles,
 } from "./propose/lib.ts";
+import { nextFreeDay } from "./next-day.ts";
+import config from "../src/config.json" with { type: "json" };
 
 type Json = Record<string, any>;
 
@@ -166,7 +168,7 @@ const knownCountries = [
 const answer = buildAnswer(facts, knownCountries);
 const day = args.day
   ? Number(args.day)
-  : Math.max(0, ...data.flatMap(({ days }) => days)) + 1;
+  : nextFreeDay(data as { days: number[] }[], config.SKIPPED_DAYS);
 
 const twin = data.find(
   (project) => nameKey(project.answer) === nameKey(answer),

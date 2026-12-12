@@ -1,6 +1,10 @@
 import data from "../src/assets/data.json" with { type: "json" };
+import config from "../src/config.json" with { type: "json" };
 
 import { format } from "prettier";
+
+import { nextFreeDay } from "./next-day.ts";
+
 const formatterConfig = {
   parser: "json",
   extends: ["plugin:prettier/recommended"],
@@ -25,9 +29,8 @@ if (!dayData) {
   Deno.exit(1);
 }
 
-// Default is the last day (Max of days) + 1
-const nextDay =
-  desiredNextDay ?? Math.max(0, ...data.flatMap(({ days }) => days)) + 1;
+// Default is the day after the last one used, skipped days included
+const nextDay = desiredNextDay ?? nextFreeDay(data, config.SKIPPED_DAYS);
 
 dayData.days.push(nextDay);
 
