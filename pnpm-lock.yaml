@@ -196,8 +196,8 @@ importers:
         specifier: 1.65.0
         version: 1.65.0
       '@sentry/cli':
-        specifier: 3.8.2
-        version: 3.8.2
+        specifier: 3.8.4
+        version: 3.8.4
       '@types/node':
         specifier: 25.9.12
         version: 25.9.12
@@ -487,55 +487,55 @@ packages:
     resolution: {integrity: sha512-+1cHZo3HhUKNnCM3f8Tz+rzRPBe9Yb+fMeAUE53PAg3rea6H0H32kUPz4VXibbVyu85w83uny/x4wRl3mcmSxw==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@sentry/cli-darwin@3.8.2':
-    resolution: {integrity: sha512-S9xIhtpPk5uU0J0dMLz5VCtlBn+OHjG7En8HkZNGYsleNACQOwcG5wcfAnGuq+7x643KrEOubtd1VPtGfrBHsQ==}
+  '@sentry/cli-darwin@3.8.4':
+    resolution: {integrity: sha512-qY+bgWa85aCHrQrxMgG+V/N4jq1OZmKZ93Ht2HeSx3ph3THmCZA4IfP68wV/sKyzy2tfTcVjWavaDnkWoPmcdQ==}
     engines: {node: '>=18'}
     os: [darwin]
 
-  '@sentry/cli-linux-arm64@3.8.2':
-    resolution: {integrity: sha512-sWKkGTSOqRmGW8d2Q6ir1gBEkvfXWNbDxcf/dF0MJt8q9p594k+04GOm5mZ/VAePKGzs9W8fXE1xfmZ/UNCLcQ==}
+  '@sentry/cli-linux-arm64@3.8.4':
+    resolution: {integrity: sha512-RnAIpZsVbzMbCMTls6HllE/16SctjRrrUqDmPePTyyvOFI46yMWK5Y62FlsWk6k9LHTCvrHeY34F7xCUyvOS7w==}
     engines: {node: '>=18'}
     cpu: [arm64]
     os: [linux, freebsd, android]
 
-  '@sentry/cli-linux-arm@3.8.2':
-    resolution: {integrity: sha512-maj9TXsnyWqNKs+UTHc+/gpsvXPVlCbheH+QHaBx8FD9u0B56REVDfxKUSCzeC9eTGDf0eKAFxbxWiMXKG4B5Q==}
+  '@sentry/cli-linux-arm@3.8.4':
+    resolution: {integrity: sha512-9dT3chlDN0Phcej67JCk0UtazAC63gVhRXfjQq9egyLDNGojTxf5TNzCTTPzONYeWplTG0i/GAUQ8S+/RkezQQ==}
     engines: {node: '>=18'}
     cpu: [arm]
     os: [linux, freebsd, android]
 
-  '@sentry/cli-linux-i686@3.8.2':
-    resolution: {integrity: sha512-6aOKjTWGl5XEYCOOha4GO3aq5C7ISmYB8QECec8mFLWx0L3QoXdKtaNQoLUYslsSN0jEmFeOgA0U27Tp5OEBww==}
+  '@sentry/cli-linux-i686@3.8.4':
+    resolution: {integrity: sha512-DpyT8V5iyhShGxx5WSbceTfSS0C8mhKC4ZDLn73grwkqTuHFgs3SUwpD6K18cWzfnkxFgn/LojEVRJTzbf6zZw==}
     engines: {node: '>=18'}
     cpu: [x86, ia32]
     os: [linux, freebsd, android]
 
-  '@sentry/cli-linux-x64@3.8.2':
-    resolution: {integrity: sha512-icx2NoqaxuE4H5khIoRCB/MDX76/kKbDZFvJe/UYloGp9aucxi6c7mk8oDxFvskMFqLfbprQ6RzKH7iILmODQg==}
+  '@sentry/cli-linux-x64@3.8.4':
+    resolution: {integrity: sha512-JDOUSjVLOJ5UtL02K8B9/QxP3xLFxdzHEXiykqGipa3k49ruWqDzHsQHOXfoCtyS9+WyqmBUYR1004p9dlEUFg==}
     engines: {node: '>=18'}
     cpu: [x64]
     os: [linux, freebsd, android]
 
-  '@sentry/cli-win32-arm64@3.8.2':
-    resolution: {integrity: sha512-lSzj1ywih1madjyMrTHSjJKPhvErozSsSrG7QF6yIt7dMLYX4Qh9X3puVReh1YB5mOPCX8MJPtur67YJmR1S+w==}
+  '@sentry/cli-win32-arm64@3.8.4':
+    resolution: {integrity: sha512-d3ByzBqYo1PUp3fE3KkCU2+qYbKiZ8sqFq/mMbn1h4i4tGHssAx5OgPpLCsz5/TVBa6azqXqEJjqRqHDPYayzg==}
     engines: {node: '>=18'}
     cpu: [arm64]
     os: [win32]
 
-  '@sentry/cli-win32-i686@3.8.2':
-    resolution: {integrity: sha512-k4dPGNNliNY46G/4hSeJygHlMoyMoL292IO+YP3MasBqyqPEy9hz6Py3FjUVW/Ckso52eoAVtGgb6DntFBjIWA==}
+  '@sentry/cli-win32-i686@3.8.4':
+    resolution: {integrity: sha512-loGLo45B0+Y6VGfdSQYq/L1+NBdm15wy+d4vJD/u3zGTGdeMzoQ/igA1g6a+9ER+UeQ6FmiNNPZhMIMvkaoaEQ==}
     engines: {node: '>=18'}
     cpu: [x86, ia32]
     os: [win32]
 
-  '@sentry/cli-win32-x64@3.8.2':
-    resolution: {integrity: sha512-IBX5W2M3Zckpg3zOXfnNoayWTKhVlZN/b7ifO7dRArkOsNRzVa2lNB5M7L28O0/ZYu/8V+SnzCoHVGN9bxRdwg==}
+  '@sentry/cli-win32-x64@3.8.4':
+    resolution: {integrity: sha512-+i0aPdegVWKa0eJFNQP41YQ6hj8sU7rKi3swzXH14rR1zhOIB2pD2oRWl7FhK/fluCfqyoskvPC4fpILs05fGQ==}
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
 
-  '@sentry/cli@3.8.2':
-    resolution: {integrity: sha512-JbB/UTBPRQREkI6CaxD8Cs0ppNc3YT8CROgRV7WeaqPn7mZOAgTYqtcxiW/OF7OquOIHUd0u6gu2vL+g5ITdHQ==}
+  '@sentry/cli@3.8.4':
+    resolution: {integrity: sha512-fKA79pWpN+okwFlfIaQPEAtCz/3UbW7YSYZ8ECB4M8Kf6gbt+jTe2HI/1oa+5tSkL5MZ7lTdpnSQFLWTxFR9Og==}
     engines: {node: '>= 18'}
     hasBin: true
 
@@ -1779,45 +1779,45 @@ snapshots:
       '@sentry/replay': 11.20.0
       '@sentry/replay-canvas': 11.20.0
 
-  '@sentry/cli-darwin@3.8.2':
+  '@sentry/cli-darwin@3.8.4':
     optional: true
 
-  '@sentry/cli-linux-arm64@3.8.2':
+  '@sentry/cli-linux-arm64@3.8.4':
     optional: true
 
-  '@sentry/cli-linux-arm@3.8.2':
+  '@sentry/cli-linux-arm@3.8.4':
     optional: true
 
-  '@sentry/cli-linux-i686@3.8.2':
+  '@sentry/cli-linux-i686@3.8.4':
     optional: true
 
-  '@sentry/cli-linux-x64@3.8.2':
+  '@sentry/cli-linux-x64@3.8.4':
     optional: true
 
-  '@sentry/cli-win32-arm64@3.8.2':
+  '@sentry/cli-win32-arm64@3.8.4':
     optional: true
 
-  '@sentry/cli-win32-i686@3.8.2':
+  '@sentry/cli-win32-i686@3.8.4':
     optional: true
 
-  '@sentry/cli-win32-x64@3.8.2':
+  '@sentry/cli-win32-x64@3.8.4':
     optional: true
 
-  '@sentry/cli@3.8.2':
+  '@sentry/cli@3.8.4':
     dependencies:
       progress: 2.0.3
       proxy-from-env: 1.1.0
       undici: 6.29.1
       which: 2.0.2
     optionalDependencies:
-      '@sentry/cli-darwin': 3.8.2
-      '@sentry/cli-linux-arm': 3.8.2
-      '@sentry/cli-linux-arm64': 3.8.2
-      '@sentry/cli-linux-i686': 3.8.2
-      '@sentry/cli-linux-x64': 3.8.2
-      '@sentry/cli-win32-arm64': 3.8.2
-      '@sentry/cli-win32-i686': 3.8.2
-      '@sentry/cli-win32-x64': 3.8.2
+      '@sentry/cli-darwin': 3.8.4
+      '@sentry/cli-linux-arm': 3.8.4
+      '@sentry/cli-linux-arm64': 3.8.4
+      '@sentry/cli-linux-i686': 3.8.4
+      '@sentry/cli-linux-x64': 3.8.4
+      '@sentry/cli-win32-arm64': 3.8.4
+      '@sentry/cli-win32-i686': 3.8.4
+      '@sentry/cli-win32-x64': 3.8.4
 
   '@sentry/conventions@0.36.0': {}
 
