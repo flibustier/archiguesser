@@ -38,6 +38,6 @@
     "rollup-plugin-visualizer": "7.3.0",
     "typescript": "6.0.3",
     "vite": "8.4.4",
-    "vue-tsc": "3.4.1"
+    "vue-tsc": "3.4.3"
   }
 }
