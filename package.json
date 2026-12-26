@@ -36,7 +36,7 @@
     "eslint-plugin-vue": "10.13.0",
     "prettier": "3.10.3",
     "rollup-plugin-visualizer": "7.3.0",
-    "typescript": "6.0.3",
+    "typescript": "7.1.2",
     "vite": "8.4.4",
     "vue-tsc": "3.4.3"
   }
