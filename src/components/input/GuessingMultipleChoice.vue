@@ -33,17 +33,31 @@ const choices = computed(() => {
   return shuffle(proposals);
 });
 
+// how long the right or wrong colour of a choice is shown
+const REVEAL_DELAY = 300;
+
 const choseIndex = ref();
 const hasChosenRight = ref();
 
 const emit = defineEmits(["submitted"]);
+
+// The next project comes right after an answer: the second click of a double
+// click must not answer it too.
+let isLocked = false;
+
 const select = (choice: string, choseIdx: number) => {
+  if (isLocked) {
+    return;
+  }
+  isLocked = true;
+  setTimeout(() => (isLocked = false), 2 * REVEAL_DELAY);
+
   choseIndex.value = choseIdx;
   hasChosenRight.value = choice === props.answer;
   setTimeout(() => {
     choseIndex.value = null;
     emit("submitted", choice);
-  }, 300);
+  }, REVEAL_DELAY);
 };
 </script>
 

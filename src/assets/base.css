@@ -152,6 +152,13 @@ button:has(svg) {
   line-height: 1.75rem;
 }
 
+/* an action that looks like a link */
+.link-button {
+  padding: 0;
+  background: none;
+  text-decoration: underline;
+}
+
 a {
   color: var(--color-primary);
 }

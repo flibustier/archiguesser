@@ -19,6 +19,10 @@ const updatePictureShown = (value: number) =>
   emit("update:pictureShown", value);
 
 const onKeyDown = (e: KeyboardEvent) => {
+  // the arrows move the cursor in what the player is typing
+  if (e.target instanceof HTMLInputElement && e.target.value !== "") {
+    return;
+  }
   if (e.key === "ArrowLeft" && props.pictureShown > 1) {
     updatePictureShown(props.pictureShown - 1);
   } else if (
@@ -43,7 +47,9 @@ onUnmounted(() => {
       v-for="i in currentRound"
       :key="i"
       :class="{ 'btn-primary': i === pictureShown }"
-      @mousedown="updatePictureShown(i)"
+      :aria-label="`Picture ${i}`"
+      :aria-current="i === pictureShown"
+      @click="updatePictureShown(i)"
     >
       {{ i }}
     </button>

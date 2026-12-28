@@ -74,7 +74,8 @@ const imgSrc = (picture: number) =>
   display: block;
   margin: 0 -1rem 1rem;
   width: calc(100% + 2rem);
-  height: 27rem;
+  /* the search field and its button stay on screen, below the picture */
+  height: clamp(16rem, 100svh - 17rem, 27rem);
   inset: 0px;
   box-sizing: border-box;
   padding: 0px;
@@ -87,7 +88,7 @@ const imgSrc = (picture: number) =>
   .picture {
     margin: 0 auto 1rem;
     width: 100%;
-    height: 36rem;
+    height: clamp(16rem, 100svh - 14rem, 36rem);
   }
 }
 </style>
