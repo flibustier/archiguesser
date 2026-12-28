@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { ref, watchPostEffect } from "vue";
+
 import IconClose from "../icons/IconClose.vue";
 
-defineProps({
+const props = defineProps({
   isVisible: {
     type: Boolean,
     default: false,
@@ -15,22 +17,37 @@ defineProps({
 const emit = defineEmits(["update:isVisible"]);
 
 const closeModal = () => emit("update:isVisible", false);
+
+// A modal <dialog>: the browser keeps the focus inside, closes it with Escape
+// and gives the focus back afterwards.
+const dialog = ref<HTMLDialogElement>();
+watchPostEffect(() => {
+  if (props.isVisible) {
+    dialog.value?.showModal();
+  } else {
+    dialog.value?.close();
+  }
+});
+
+// closed by the browser, not by the app
+const onClose = () => {
+  if (props.isVisible) {
+    closeModal();
+  }
+};
 </script>
 
 <template>
-  <div
-    v-if="isVisible"
+  <dialog
+    ref="dialog"
     class="modal"
-    @click="closeModal"
-    @keydown.esc="closeModal"
+    :aria-label="title"
+    @click.self="closeModal"
+    @close="onClose"
   >
-    <div
-      class="modal-content"
-      role="dialog"
-      aria-modal="true"
-      :aria-label="title"
-      @click.stop=""
-    >
+    <!-- focused first: neither a button nor a field, that would open the
+         keyboard of a phone -->
+    <div v-if="isVisible" class="modal-content" tabindex="-1" autofocus>
       <div class="modal-header">
         <h2>{{ title }}</h2>
         <button class="close" aria-label="Close" @click="closeModal">
@@ -44,19 +61,25 @@ const closeModal = () => emit("update:isVisible", false);
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 </template>
 
 <style scoped>
+/* the dialog covers the screen, its content is in the middle */
 .modal {
   position: fixed;
-  z-index: 2;
-  left: 0;
-  top: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
   overflow: auto;
+  color: inherit;
   background-color: var(--color-overlay);
+}
+
+.modal[open] {
   display: flex;
 }
 
@@ -68,6 +91,7 @@ const closeModal = () => emit("update:isVisible", false);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius);
   max-width: var(--max-width);
+  outline: none;
 }
 
 .close {
