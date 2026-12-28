@@ -122,10 +122,10 @@ const onSubmittedGuess = (guess: string) => {
     </a>
 
     <header class="text-center">
-      <p>You’ve reached your {{ retryQuota }} daily retry! 🥲</p>
+      <p>You’ve used your {{ retryQuota }} daily retries! 🥲</p>
       <p v-if="isLogged()">Nice work!! Keep trying tomorrow!</p>
       <p v-else>
-        Fortunately, you can have <b>{{ LOGGED_RETRIES }} daily retry</b> with
+        Fortunately, you can have <b>{{ LOGGED_RETRIES }} daily retries</b> with
         an account (free & instant)!
       </p>
     </header>

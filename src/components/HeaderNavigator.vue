@@ -43,14 +43,14 @@ const current = (...names: RouteName[]) =>
         </a>
         <a
           href="/account"
-          aria-label="LogIn to your account or show informations if you’re already connected"
+          aria-label="Sign in or show your account"
           :aria-current="current('account')"
         >
           <IconUser />
         </a>
         <a
           href="/about"
-          aria-label="Show informations about ArchiGuesser"
+          aria-label="How to play and about ArchiGuesser"
           :aria-current="current('about')"
         >
           <IconHelp />

@@ -21,7 +21,7 @@ import IconPictures from "../icons/IconPictures.vue";
         >all the other spinoffs</a
       >.
     </p>
-    <p>Each day an architectural project is picked from a curated list</p>
+    <p>Each day an architectural project is picked from a curated list.</p>
     <div class="row">
       <IconPictures />
       <p>Use the image provided to guess the name of the project.</p>
@@ -30,7 +30,8 @@ import IconPictures from "../icons/IconPictures.vue";
       <IconEye />
       <p>
         If you get a guess wrong a new image from the project is revealed.<br />
-        A hint is given after 3 tries.
+        After 2 tries you learn when it was built, after 3 the country, and for
+        the last one the city.
       </p>
     </div>
     <div class="row">
