@@ -38,7 +38,7 @@ const hasAlreadyContribute = getSavedFeedbacks().length > 0;
 </script>
 
 <template>
-  <form>
+  <form @submit.prevent="submit">
     <div class="input-wrap">
       <label for="project">
         You get to write down a project you would like to see on
@@ -71,7 +71,7 @@ const hasAlreadyContribute = getSavedFeedbacks().length > 0;
 
       <div v-if="formData.want_credit" class="input-wrap">
         <label for="public-name"
-          >On which name would you like to be credited?</label
+          >Under which name would you like to be credited?</label
         >
         <input
           id="public-name"
@@ -115,7 +115,6 @@ const hasAlreadyContribute = getSavedFeedbacks().length > 0;
       class="btn-primary btn-small"
       type="submit"
       :disabled="isSending || !isFormValid"
-      @mousedown="submit"
     >
       Submit
     </button>
