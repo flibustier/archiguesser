@@ -65,7 +65,11 @@ test("win a daily game", async ({ page }) => {
   await expect(page.locator("#share-message")).toContainText(
     "🟥 🟥 🟥 🟩 ⬛ ⬛",
   );
-  await page.getByRole("link", { name: "Show Guesses" }).click();
+  await page.getByRole("button", { name: "Show Guesses" }).click();
+  await expect(
+    page.getByRole("button", { name: "Hide Guesses" }),
+  ).toBeVisible();
+  await expect(page.locator(".history-row")).toHaveCount(4);
   await expect(page).toHaveScreenshot({ fullPage: true });
 
   // click on "Learn more about it" button
@@ -133,6 +137,121 @@ test("lose a daily game", async ({ page }) => {
   await page.getByRole("button", { name: "SKIP" }).click();
 
   await expect(page.getByText("🟥 🟥 🟥 🟥 🟥 🟥")).toBeVisible();
-  await page.getByRole("link", { name: "Show Guesses" }).click();
+  await page.getByRole("button", { name: "Show Guesses" }).click();
+  await expect(
+    page.getByRole("button", { name: "Hide Guesses" }),
+  ).toBeVisible();
+  await expect(page.locator(".history-row")).toHaveCount(6);
   await expect(page).toHaveScreenshot({ fullPage: true });
+});
+
+test("a double click on SUBMIT does not use up the next turn", async ({
+  page,
+}) => {
+  await page.getByPlaceholder("Search for building name /").fill("louvre");
+  await page.locator(".suggestion").first().click();
+  await page.getByRole("button", { name: "SUBMIT" }).dblclick();
+
+  await expect(page.getByRole("main")).toContainText("5 guesses remaining");
+  // skipping works again just after
+  await page.getByRole("button", { name: "SKIP" }).click();
+  await expect(page.getByRole("main")).toContainText("4 guesses remaining");
+});
+
+test("the game can be played with the keyboard", async ({ page }) => {
+  const skip = page.getByRole("button", { name: "SKIP" });
+  await skip.press("Enter");
+  await expect(page.getByRole("main")).toContainText("5 guesses remaining");
+
+  await page.getByRole("button", { name: "Picture 1" }).press("Enter");
+  await expect(page.getByRole("img", { name: "Picture 1" })).toBeVisible();
+});
+
+test("the arrows change the picture, unless a name is being typed", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: "SKIP" }).click();
+  await expect(page.getByRole("img", { name: "Picture 2" })).toBeVisible();
+
+  const input = page.getByPlaceholder("Search for building name /");
+  await input.fill("eiffel");
+  await input.press("ArrowLeft");
+  await expect(page.getByRole("img", { name: "Picture 2" })).toBeVisible();
+
+  await input.fill("");
+  await input.press("ArrowLeft");
+  await expect(page.getByRole("img", { name: "Picture 1" })).toBeVisible();
+});
+
+test("a misspelled name is found, an unknown one says so", async ({ page }) => {
+  const input = page.getByPlaceholder("Search for building name /");
+  await input.fill("niemayer");
+  await expect(page.getByRole("list")).toContainText(
+    "Nothing for “niemayer”, closest names:",
+  );
+  await expect(page.locator(".suggestion").first()).toContainText("Niemeyer");
+
+  await input.fill("qwertyuiop");
+  await expect(page.getByRole("list")).toContainText("Nothing found");
+  await expect(page.locator(".suggestion")).toHaveCount(0);
+});
+
+test("names are suggested while the keyboard is composing a word", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "needs the DevTools protocol");
+  await page.getByPlaceholder("Search for building name /").click();
+  const devTools = await page.context().newCDPSession(page);
+  await devTools.send("Input.imeSetComposition", {
+    text: "eiff",
+    selectionStart: 4,
+    selectionEnd: 4,
+  });
+
+  await expect(page.getByRole("list")).toContainText("Eiffel Tower");
+  await expect(page.getByRole("button", { name: "SUBMIT" })).toBeDisabled();
+});
+
+test("the field and its button are on screen, below the picture", async ({
+  page,
+}) => {
+  const width = page.viewportSize()?.width ?? 0;
+  await page.setViewportSize({ width, height: width < 768 ? 664 : 640 });
+  await expect(page.getByRole("button", { name: "SKIP" })).toBeInViewport({
+    ratio: 1,
+  });
+});
+
+test("a suggestion is sent with the Enter key, without leaving the page", async ({
+  page,
+}) => {
+  // day 0 is today, won by a player with enough points to be asked
+  await page.clock.setFixedTime(new Date(2022, 6, 1, 12));
+  let suggested: { project?: string } = {};
+  await page.route(/\/feedback$/, async (route) => {
+    suggested = route.request().postDataJSON();
+    await route.fulfill({ body: "ok" });
+  });
+  await page.evaluate(() =>
+    window.localStorage.setItem("challenges", JSON.stringify({ famous: 2 })),
+  );
+  await page.goto("/");
+  await page.getByPlaceholder("Search for building name /").fill("eiffel");
+  await page.locator(".suggestion").first().click();
+  await page.getByRole("button", { name: "SUBMIT" }).click();
+
+  const dialog = page.getByRole("dialog", { name: "Well done!" });
+  const project = dialog.getByLabel("You get to write down a project");
+  await project.fill("Villa Cavrois");
+  await project.press("Enter");
+
+  await expect(dialog).toContainText("Thank you for your suggestion!");
+  expect(suggested.project).toBe("Villa Cavrois");
+  await expect(page).toHaveURL("/");
+  // sent, not skipped
+  await expect(dialog).not.toBeVisible();
+  expect(
+    await page.evaluate(() => window.localStorage.getItem("feedback")),
+  ).not.toContain("skipped");
 });

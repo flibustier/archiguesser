@@ -30,6 +30,30 @@ test("Welcome modal is shown", async ({ page }) => {
   expect(clientID).not.toBeNull();
 });
 
+test("the welcome dialog keeps the focus and closes with Escape", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.localStorage.removeItem("clientID");
+  });
+  await page.goto("/day/0");
+  const dialog = page.getByRole("dialog", { name: "Welcome to ArchiGuesser!" });
+  await expect(dialog).toBeVisible();
+
+  // the focus never goes to the game behind (it can leave the page)
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press("Tab");
+    const isBehind = await page.evaluate(
+      () => document.activeElement?.closest("main, header") !== null,
+    );
+    expect(isBehind).toBe(false);
+  }
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(page.getByRole("button", { name: "SKIP" })).toBeVisible();
+});
+
 test("homepage is looking good", async ({ page }) => {
   await expect(page.getByLabel("Back to the daily challenge")).toContainText(
     "ArchiGuesser",
@@ -54,8 +78,8 @@ test("links are present", async ({ page }) => {
   await expect(page.getByLabel("Replay previous days")).toBeVisible();
   await expect(page.getByLabel("Play themed challenges")).toBeVisible();
   await expect(page.getByLabel("Show your score")).toBeVisible();
-  await expect(page.getByLabel("LogIn to your account or show")).toBeVisible();
-  await expect(page.getByLabel("Show informations about")).toBeVisible();
+  await expect(page.getByLabel("Sign in or show your account")).toBeVisible();
+  await expect(page.getByLabel("How to play and about")).toBeVisible();
 });
 
 test("links shared before the router still work", async ({ page }) => {
@@ -99,7 +123,7 @@ test("replay page is working", async ({ page }) => {
   await expect(page.getByRole("main")).toContainText("🏛: Historic Monuments");
 
   // the most recent day of the list
-  const day = page.getByRole("link", { name: /^Day \d+$/ }).first();
+  const day = page.getByRole("link", { name: /^Day \d+, \w+ \d+$/ }).first();
   const dayPath = (await day.getAttribute("href")) as string;
   expect(dayPath).toMatch(/^\/day\/\d+$/);
   await day.click();
@@ -112,6 +136,29 @@ test("replay page is working", async ({ page }) => {
   await page.goBack();
   await expect(page).toHaveURL("/day/0");
   await expect(page).toHaveTitle(/ArchiGuesser #0/);
+});
+
+test("the days already played show their result", async ({ page }) => {
+  await page.goto("/replay");
+  const days = page.getByRole("link", { name: /^Day \d+/ });
+  await expect(days.first()).toBeVisible();
+  const played = await days.evaluateAll((links) =>
+    links
+      .slice(0, 2)
+      .map((link) => link.getAttribute("href")?.split("/").pop()),
+  );
+  await page.evaluate(([won, lost]) => {
+    window.localStorage.setItem(
+      "stats",
+      JSON.stringify({ [`${won}`]: 3, [`${lost}`]: 0 }),
+    );
+  }, played);
+  await page.reload();
+
+  await expect(days.nth(0)).toHaveAccessibleName(/: found in 3$/);
+  await expect(days.nth(0)).toContainText("3/6");
+  await expect(days.nth(1)).toHaveAccessibleName(/: not found$/);
+  await expect(days.nth(1)).toContainText("X/6");
 });
 
 test("themed challenges page is working", async ({ page }) => {
@@ -173,13 +220,20 @@ test("score page is working", async ({ page }) => {
 });
 
 test("account page is working", async ({ page }) => {
-  await page.getByLabel("LogIn to your account or show").click();
+  await page.getByLabel("Sign in or show your account").click();
   await expect(page).toHaveURL("/account");
   await expect(page.getByRole("heading", { name: "Sign In" })).toBeVisible();
   await expect(page.getByRole("main")).toContainText("Save your progress");
 
   const submit = page.getByRole("button", { name: "Sign In/Sign Up" });
   await expect(submit).toBeDisabled();
+  await page.getByLabel("Password").fill("less is more");
+  for (const wrong of ["ludwig@mvdr", "ludwig:mies@mvdr.com"]) {
+    await page.getByLabel("Email").fill(wrong);
+    await expect(submit).toBeDisabled();
+  }
+  await page.getByLabel("Email").fill("ludwig+news@mvdr.archi");
+  await expect(submit).toBeEnabled();
   await page.getByLabel("Email").fill("ludwig@mvdr.com");
   await page.getByLabel("Password").fill("less is more");
   await expect(submit).toBeEnabled();
@@ -328,7 +382,7 @@ test("an account can be deleted, after confirmation", async ({ page }) => {
 });
 
 test("about page is working", async ({ page }) => {
-  await page.getByLabel("Show informations about").click();
+  await page.getByLabel("How to play and about").click();
   await expect(page).toHaveURL("/about");
   await expect(page.getByRole("heading", { name: "About" })).toBeVisible();
   await expect(page.getByRole("main")).toContainText(
