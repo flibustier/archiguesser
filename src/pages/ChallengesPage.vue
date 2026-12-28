@@ -129,19 +129,15 @@ const maxLevel = (category: string) =>
 
 .thumbnail {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 
   filter: opacity(30%);
 }
 
 @media screen and (max-width: 62rem) {
   .image-cell {
-    width: 135px;
-    height: 135px;
-  }
-
-  .thumbnail {
     width: 135px;
     height: 135px;
   }
