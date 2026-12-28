@@ -4,7 +4,7 @@ import { computed } from "vue";
 import IconInfo from "../icons/IconInfo.vue";
 import IconTimes from "../icons/IconTimes.vue";
 
-import { highlight as highlightWords } from "@/services/search";
+import { highlightCommonWords } from "@/services/common-words";
 
 const props = defineProps({
   guesses: {
@@ -66,13 +66,6 @@ const hint = computed(
       ? ", <b>" + city.value + "</b>"
       : ""),
 );
-
-const answerWords = computed(() =>
-  props.answer.split(/\/|,|-|\+|\s/).filter(Boolean),
-);
-
-const highlight = (guess: string) =>
-  highlightWords(guess, answerWords.value, "b");
 </script>
 
 <template>
@@ -81,9 +74,14 @@ const highlight = (guess: string) =>
       <span class="guess-icon"><IconInfo /></span>
       <span v-html="hint" />
     </div>
-    <div v-for="guess of guessesReverseOrder" :key="guess" class="guess border">
+    <div
+      v-for="(guess, i) of guessesReverseOrder"
+      :key="guesses.length - i"
+      class="guess border"
+    >
       <span class="guess-icon"><IconTimes /></span>
-      <span v-html="highlight(guess)"></span>
+      <span v-if="guess" v-html="highlightCommonWords(guess, answer)"></span>
+      <span v-else class="skipped">Skipped</span>
     </div>
     <div class="text-center text-small">
       <span v-if="isLastGuessRemaining">Last guess remaining!</span>
@@ -114,6 +112,10 @@ const highlight = (guess: string) =>
 
 .guess-icon > svg {
   height: 100%;
+}
+
+.skipped {
+  opacity: 65%;
 }
 
 :deep(b) {
