@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { getDayNumber, getRealDayNumber } from "../date.ts";
+import { formatDay, getDayNumber, getRealDayNumber } from "../date.ts";
 
 test("day 0 is the 1st of July 2022", () => {
   assert.equal(getDayNumber(new Date(2022, 6, 1)), 0);
@@ -23,4 +23,9 @@ test("day numbers are whole across daylight saving changes", () => {
 test("today is a whole number of days", () => {
   assert.ok(Number.isInteger(getRealDayNumber()));
   assert.ok(getRealDayNumber() >= 1592);
+});
+
+test("formatDay names the date of a day, in any time zone", () => {
+  assert.equal(formatDay(0), "Jul 1");
+  assert.equal(formatDay(1634), "Dec 21");
 });

@@ -9,7 +9,7 @@ import { SKIPPED_DAYS } from "@/config.json";
 import { dayPath } from "@/router";
 import { gameIndex } from "@/services/data";
 import { replayableDays } from "@/services/days";
-import { getRealDayNumber } from "@/services/date";
+import { formatDay, getRealDayNumber } from "@/services/date";
 import { pictureFolder } from "@/services/pictures";
 import { getStats, getSettings, setSetting } from "@/services/store";
 
@@ -33,6 +33,18 @@ const toggleShowThumbnail = (value: boolean) => {
 
 const stats = computed(getStats);
 const isDayPlayed = (day: number) => day in stats.value;
+const isDayFound = (day: number) => Number(stats.value[day]) > 0;
+
+const labelOf = (day: number) => {
+  const label = `Day ${day}, ${formatDay(day)}`;
+  if (!isDayPlayed(day)) {
+    return label;
+  }
+
+  return isDayFound(day)
+    ? `${label}: found in ${stats.value[day]}`
+    : `${label}: not found`;
+};
 </script>
 
 <template>
@@ -64,7 +76,7 @@ const isDayPlayed = (day: number) => day in stats.value;
         v-for="i in days"
         :key="i"
         :href="dayPath(i)"
-        :aria-label="`Day ${i}` + (isDayPlayed(i) ? ' (already played)' : '')"
+        :aria-label="labelOf(i)"
         :class="[
           'day',
           showThumbnail ? 'image-cell' : 'text-cell',
@@ -90,9 +102,10 @@ const isDayPlayed = (day: number) => day in stats.value;
             :src="`/${pictureFolder(i)}/0.jpg`"
             :alt="`#${i}`"
           />
-          <div v-if="isDayPlayed(i)" class="thumbnail-overlay">
-            <span style="margin-right: 0.5rem">#{{ i }}</span>
-            <div class="icon icon-check"><IconCheck /></div>
+          <div class="caption">
+            <span>{{ formatDay(i) }}</span>
+            <b v-if="isDayFound(i)" class="found">{{ stats[i] }}/6</b>
+            <b v-else-if="isDayPlayed(i)" class="missed">X/6</b>
           </div>
         </template>
       </a>
@@ -150,8 +163,9 @@ const isDayPlayed = (day: number) => day in stats.value;
 
 .thumbnail {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 @media screen and (max-width: 62rem) {
@@ -159,23 +173,39 @@ const isDayPlayed = (day: number) => day in stats.value;
     width: 135px;
     height: 135px;
   }
+}
 
-  .thumbnail {
-    width: 135px;
-    height: 135px;
+/* three days side by side on phones */
+@media screen and (max-width: 30rem) {
+  .image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .image-cell {
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
   }
 }
 
-.thumbnail-overlay {
-  width: 100%;
-  display: none;
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.35rem;
+  font-size: 0.8rem;
+  background-color: var(--color-background);
+  opacity: 90%;
 }
 
-.image-cell:hover .thumbnail-overlay,
-.image-cell:focus-visible .thumbnail-overlay {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.found {
+  color: var(--color-success);
+}
+
+.missed {
+  color: var(--color-failure);
 }
 
 .done .thumbnail {

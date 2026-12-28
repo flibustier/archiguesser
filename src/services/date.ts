@@ -20,4 +20,12 @@ export const getDayNumber = (date: Date): number => {
   return (timestamp - StartDate) / 1000 / 60 / 60 / 24;
 };
 
+// "Dec 20", for a day number
+export const formatDay = (day: number): string =>
+  new Date(StartDate + day * 24 * 60 * 60 * 1000).toLocaleDateString("en", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+
 export const getRealDayNumber = (): number => getDayNumber(new Date());
