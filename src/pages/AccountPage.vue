@@ -37,8 +37,9 @@ const error = ref("");
 const isLoading = ref(false);
 const isAccountCreated = ref(false);
 
+// the same rule as the server (validators.rs)
 const isEmailValid = computed(() =>
-  /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email.value),
+  /^[\w.!#$%&'*+/=?^`{|}~-]+@([\w-]+\.)+[\w-]{2,}$/.test(email.value),
 );
 const isPasswordValid = computed(() => password.value.length > 7);
 
@@ -332,12 +333,6 @@ form {
     padding: 0.05rem 0.5rem;
     font-size: small;
   }
-}
-
-.link-button {
-  padding: 0;
-  background: none;
-  text-decoration: underline;
 }
 
 .danger {

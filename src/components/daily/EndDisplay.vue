@@ -128,7 +128,9 @@ onMounted(async () => {
 <template>
   <div class="column end-display">
     <div class="result">
-      <h2 v-if="hasWon">You got it! 🎉</h2>
+      <h2 v-if="hasWon">
+        You got it! 🎉 <span class="answer">{{ project.answer }}</span>
+      </h2>
       <h2 v-else>
         The answer was: <span class="answer">{{ project.answer }}</span>
       </h2>
@@ -139,25 +141,33 @@ onMounted(async () => {
     </div>
     <div id="share-message" v-html="resultSquares" />
     <div class="column-stretch">
-      <a class="text-small text-center" href="#" @click="toggleGuesses">
+      <button
+        class="link-button text-small"
+        :aria-expanded="showGuesses"
+        @click="toggleGuesses"
+      >
         {{ showGuesses ? "Hide" : "Show" }} Guesses
-      </a>
+      </button>
       <div v-if="showGuesses" class="history">
-        <div v-for="(guess, i) of guesses" :key="guess" class="history-row">
+        <div v-for="(guess, i) of guesses" :key="i" class="history-row">
           <span class="history-icon">
             <IconCheck v-if="i === guesses.length - 1 && hasWon" />
             <IconTimes v-else />
           </span>
-          <span>{{ guess || "…" }}</span>
+          <span>{{ guess || "Skipped" }}</span>
         </div>
       </div>
     </div>
     <p v-if="project['hors-serie']" style="text-align: center">
       <template v-if="!voted">
         <b>Did you enjoy this <i>Hors-Série</i>?<br /></b>
-        <a @click="vote('yes')">Yes, I want to play more of these!</a>
+        <button class="link-button" @click="vote('yes')">
+          Yes, I want to play more of these!
+        </button>
         <br />
-        <a @click="vote('no')">No, I prefer the daily challenge</a>
+        <button class="link-button" @click="vote('no')">
+          No, I prefer the daily challenge
+        </button>
       </template>
       <template v-else> Thank you for your feedback! </template>
     </p>
@@ -188,8 +198,8 @@ onMounted(async () => {
         <span v-for="(feature, index) in project.features" :key="index">
           {{ index }}.
           <a v-if="feature.link" :href="feature.link" target="_blank">
-            {{ feature.title }} </a
-          ><span v-else>{{ feature.title }}</span> <br />
+            {{ feature.title }} </a><span v-else>{{ feature.title }}</span>
+          <br />
         </span>
       </p>
       <p v-else-if="description" class="description border">
