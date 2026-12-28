@@ -91,7 +91,7 @@ const bars = computed(() => {
       :aria-expanded="showDetails"
       @click="showDetails = !showDetails"
     >
-      <IconHelp /> <span>How are points counted ?</span>
+      <IconHelp /> <span>How are points counted?</span>
     </button>
 
     <ul v-if="showDetails">
