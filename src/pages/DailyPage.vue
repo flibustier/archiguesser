@@ -120,7 +120,9 @@ const onSubmittedGuess = async (guess: string) => {
 
 <template>
   <template v-if="horsSerie && !isGameEnded">
-    <h3>Today is an <i>Hors-Série</i>!</h3>
+    <h3>
+      {{ dayNumber === today ? "Today" : "This day" }} is an <i>Hors-Série</i>!
+    </h3>
     <p class="text-intro">
       Try to guess the <b>{{ horsSerie.toLowerCase() }}</b> from the
       architecture! Good luck! 👏
@@ -139,6 +141,7 @@ const onSubmittedGuess = async (guess: string) => {
       <GuessingForm
         :hors-serie="horsSerie"
         :answer="project.answer"
+        :guesses="guesses"
         @submitted-guess="onSubmittedGuess"
       />
       <GuessingHistory
