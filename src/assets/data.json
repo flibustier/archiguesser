@@ -11562,5 +11562,21 @@
       "https://en.wikiarquitectura.com/building/21st-century-museum-contemprary-art-kanazawa/"
     ],
     "categories": ["community", "museum"]
+  },
+  {
+    "answer": "Shanghai Grand Opera House / Snøhetta / Shanghai, China",
+    "days": [1645],
+    "copyrights": [
+      {
+        "1": "Tian Fangfang",
+        "3": "Tian Fangfang",
+        "*": "Yumeng Zhu"
+      }
+    ],
+    "years": "2026",
+    "links": [
+      "https://www.archdaily.com/1186819/shanghai-grand-opera-house-snohetta"
+    ],
+    "categories": ["concert hall"]
   }
 ]
