@@ -134,12 +134,34 @@ make propose Q=Q915603     # a Wikidata id, or the address of a Wikipedia articl
 reads the name, architects, place and dates on Wikidata, adds the entry to
 `data.json` for the next free day, and downloads the best pictures of its
 Wikimedia Commons category (free licences only) into `sources/<day>/`.
-Choose six, rename them `1` to `6`, then:
+Choose six, put their number in front of their name (`1.jpg` or `1.name.jpg`),
+then:
 
 ```sh
-make credits DAY=1600      # writes the author of each chosen picture in data.json
-make convert DAY=1600      # resizes them into public/1600/
+make convert DAY=1600      # resizes them into public/1600/ and writes their credits
 ```
 
-`make download URL=<article> DAY=<n>` and `make add` remain for projects that
-are not on Wikidata.
+The author of each picture goes to `data.json`; a credit written there by hand
+is kept. `make credits DAY=1600` does only that part.
+
+For a project that is on ArchDaily:
+
+```sh
+deno task superadd https://www.archdaily.com/…     # or make superadd URL=…
+```
+
+fills the entry from the page (name, architects, place, year, category,
+photographers) and downloads its pictures into `sources/<day>/`. The main
+photographer is the default credit and the others are put on the first pictures;
+once the six are chosen, `make convert DAY=<n>` puts the right name on each.
+Any other website works too, but only gives the name and the pictures. Add
+`--dry-run` to see the entry without writing anything.
+
+`make download URL=<article> DAY=<n>` and `make add` remain for everything else.
+
+#### Keeping the sources
+
+`deno task compress 1645` (several days are possible) turns the large JPEG and
+PNG files of `sources/1645/` into AVIF, about three to five times lighter, with
+all their pixels. Each copy is checked before its original goes to the trash;
+`--dry-run` only shows the gain. `convert` and `credits` read AVIF too.

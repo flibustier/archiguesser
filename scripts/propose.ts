@@ -7,8 +7,8 @@
 // 3. downloads the best free pictures of its Wikimedia Commons category in
 //    sources/<day>/, with their author and licence in credits.json
 //
-// Then choose six pictures, rename them 1 to 6, and run `make credits DAY=<day>`
-// followed by `make convert DAY=<day>`.
+// Then choose six pictures, put their number in front of their name, and run
+// `make convert DAY=<day>`, which also writes the credit of each one.
 
 import { parseArgs } from "jsr:@std/cli@1/parse-args";
 import { encodeHex } from "jsr:@std/encoding@1/hex";
@@ -339,7 +339,6 @@ console.log(
 );
 console.log(`Next:
   1. check the answer, the years and the categories in data.json
-  2. choose six pictures in ${directory}/ and rename them 1 to 6 (1 is the hardest)
-  3. make credits DAY=${day}    fills the picture credits
-  4. make convert DAY=${day}    resizes them into public/${day}/
+  2. choose six pictures in ${directory}/ and name them 1.… to 6.… (1 is the hardest)
+  3. make convert DAY=${day}    resizes them into public/${day}/ and writes their credits
   http://localhost:4000/day/${day}`);

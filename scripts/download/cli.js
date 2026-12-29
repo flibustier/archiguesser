@@ -2,9 +2,11 @@ import axios from "axios";
 import process from "node:process";
 import { createWriteStream, existsSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
+import { pipeline } from "node:stream/promises";
 
-import { filename } from "./utils.js";
-import { patchURLs } from "./transformers.js";
+import { keepLargest } from "./copies.js";
+import { filename, imageID, localFilename } from "./utils.js";
+import { largestOriginal, patchURLs } from "./transformers.js";
 import { extractImageURLs } from "./parsing.js";
 
 // some https website have no intermediate certificate, causing axios panic error
@@ -31,7 +33,7 @@ const main = async () => {
     destinationDirectory,
   );
 
-  console.log(`🏆 ${success}/${originalURLs.length} images downloaded !`);
+  console.log(`🏆 ${success}/${patchedURLs.length} images downloaded !`);
 };
 
 const extractArguments = () => {
@@ -59,30 +61,56 @@ const downloadFileList = async (
   originalURLs,
   destinationDirectory,
 ) => {
-  const download = downloadFile(destinationDirectory);
+  const download = downloadFile(
+    destinationDirectory,
+    localFilename(patchedURLs),
+  );
 
   const firstPass = await Promise.allSettled(patchedURLs.map(download));
 
   const secondPass = await Promise.allSettled(
-    firstPass.map(({ status }, index) => {
+    firstPass.map(({ status, value }, index) => {
       if (status === "fulfilled") {
-        return Promise.resolve();
+        return Promise.resolve(value);
       }
 
       // fallback for image not found in "original" quality
       const fallbackURL = patchedURLs[index].includes("original")
         ? patchedURLs[index].replace("original", "large_jpg")
-        : originalURLs[index];
+        : largestOriginal(patchedURLs[index], originalURLs);
       console.log(`Fallback => ${fallbackURL}`);
 
       return download(fallbackURL, index);
     }),
   );
 
+  removeSmallerCopies(destinationDirectory, patchedURLs, secondPass);
+
   return secondPass.filter(({ status }) => status === "fulfilled").length;
 };
 
-const downloadFile = (directory) => (url, index) =>
+const removeSmallerCopies = (directory, urls, results) => {
+  const sameName = new Map();
+  results.forEach(({ status, value }, index) => {
+    // on ArchDaily, another id is another picture
+    if (status === "fulfilled" && !imageID(urls[index])) {
+      const name = filename(urls[index]);
+      sameName.set(name, [...(sameName.get(name) || []), value]);
+    }
+  });
+
+  const removed = [...sameName]
+    .filter(([, files]) => files.length > 1)
+    .reduce(
+      (total, [name, files]) => total + keepLargest(directory, name, files),
+      0,
+    );
+  if (removed) {
+    console.log(`🔍 ${removed} smaller copies removed`);
+  }
+};
+
+const downloadFile = (directory, nameOf) => (url, index) =>
   axios({
     method: "get",
     url: url.startsWith("//") ? `https:${url}` : url,
@@ -91,13 +119,12 @@ const downloadFile = (directory) => (url, index) =>
       "User-Agent":
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3",
     },
-  }).then((response) => {
-    let file = filename(url);
-    if (file === "stringio.jpg") {
-      file = `x${index}-` + file;
-    }
+  }).then(async (response) => {
+    const file = nameOf(url, index);
 
-    return response.data.pipe(createWriteStream(`./${directory}/${file}`));
+    await pipeline(response.data, createWriteStream(`./${directory}/${file}`));
+
+    return file;
   });
 
 // if (import.meta.main) {

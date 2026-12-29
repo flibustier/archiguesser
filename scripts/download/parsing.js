@@ -1,4 +1,4 @@
-import { uniq, filename } from "./utils.js";
+import { uniq, filename, imageID, requestedWidth } from "./utils.js";
 
 const handleRelativeURL =
   (rootURL) =>
@@ -39,7 +39,7 @@ export const extractImageURLs = (url, html) => {
       .map(decodeHTMLentities)
       .filter(blacklistURLs),
   )
-    .reduce(selectBestQualityWhenSameFileName, [])
+    .reduce(selectBestQualityWhenSamePicture, [])
     .map(({ url }) => url);
 
   console.log(imageURLs);
@@ -47,25 +47,20 @@ export const extractImageURLs = (url, html) => {
   return imageURLs.slice(0);
 };
 
-const selectBestQualityWhenSameFileName = (filtered, currentURL) => {
-  const currentFileName = filename(currentURL);
-  const params = new URLSearchParams(currentURL);
-  const width = parseInt(params.get("w") || "0");
-  const current = {
-    filename: currentFileName,
-    url: currentURL,
-    width,
-  };
+// What makes two addresses the same picture: its id on ArchDaily, its path
+// elsewhere. The same name in another folder is compared once downloaded
+// (see copies.js).
+const pictureKey = (url) =>
+  imageID(url) || (filename(url) === "stringio.jpg" ? url : url.split("?")[0]);
 
-  const sameFileNameExists = filtered.findIndex(
-    ({ filename }) =>
-      filename === currentFileName && filename !== "stringio.jpg",
-  );
+const selectBestQualityWhenSamePicture = (filtered, url) => {
+  const current = { key: pictureKey(url), url, width: requestedWidth(url) };
+  const same = filtered.findIndex(({ key }) => key === current.key);
 
-  if (sameFileNameExists === -1) {
+  if (same === -1) {
     filtered.push(current);
-  } else if (width > filtered[sameFileNameExists].width) {
-    filtered[sameFileNameExists] = current;
+  } else if (current.width > filtered[same].width) {
+    filtered[same] = current;
   }
 
   return filtered;

@@ -1,4 +1,4 @@
-import { uniq } from "./utils.js";
+import { requestedWidth, uniq } from "./utils.js";
 
 const wikipediaURL =
   /^(.*\/wikipedia\/(?:commons|en)\/(?:thumb\/)?.*?)(?:\/\d{2,4}px-.*)?$/;
@@ -27,13 +27,23 @@ const patchArquitecturaVivaURL = (thumbnailURL) =>
 const patchDivisareURL = (thumbnailURL) =>
   thumbnailURL.replace(/\/\/images\/[^/]*\//, "/images/");
 
-export const patchURLs = (urls) =>
-  uniq(
-    urls
-      .map(patchArchDailyImageURL)
-      .map(patchWikipediaURL)
-      .map(patchWordPressURL)
-      .map(patchArquitecturaVivaURL)
-      .map(patchFigureGroundURL)
-      .map(patchDivisareURL),
-  );
+const patchURL = (url) =>
+  [
+    patchArchDailyImageURL,
+    patchWikipediaURL,
+    patchWordPressURL,
+    patchArquitecturaVivaURL,
+    patchFigureGroundURL,
+    patchDivisareURL,
+  ].reduce((patched, patch) => patch(patched), url);
+
+export const patchURLs = (urls) => uniq(urls.map(patchURL));
+
+// The largest version the page has of a picture, for when the patched address
+// does not exist
+export const largestOriginal = (patchedURL, originalURLs) =>
+  originalURLs
+    .filter((url) => patchURL(url) === patchedURL)
+    .reduce((best, url) =>
+      requestedWidth(url) > requestedWidth(best) ? url : best,
+    );

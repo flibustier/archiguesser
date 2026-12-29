@@ -65,10 +65,20 @@ convert-all: ## Convert every numbered folder in sources/
 add: ## Add the next day to data.json: make add [LINK=<url>]
 	deno task add $(LINK)
 
+.PHONY: superadd
+superadd: ## Add the next day from a project page: make superadd URL=<url> [CREDITS=<name>]
+	@test -n "$(URL)" || { echo "Usage: make superadd URL=<url> [CREDITS=<name>]"; exit 1; }
+	deno task superadd "$(URL)" $(if $(CREDITS),--credits "$(CREDITS)")
+
 .PHONY: propose
 propose: ## Prepare a day from Wikidata: make propose Q=<Wikidata id or Wikipedia URL> [CREDITS=<name>]
 	@test -n "$(Q)" || { echo "Usage: make propose Q=<Wikidata id or Wikipedia URL> [CREDITS=<name>]"; exit 1; }
 	deno task propose "$(Q)" $(if $(CREDITS),--credits "$(CREDITS)")
+
+.PHONY: compress
+compress: ## Make the sources of a day much lighter (AVIF): make compress DAY=<n>
+	@test -n "$(DAY)" || { echo "Usage: make compress DAY=<n>"; exit 1; }
+	deno task compress $(DAY)
 
 .PHONY: credits
 credits: ## Fill the picture credits of a proposed day: make credits DAY=<n>

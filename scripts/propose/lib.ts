@@ -29,7 +29,7 @@ export interface CommonsFile {
 const COUNTRY_ALIASES: Record<string, string> = {
   "People's Republic of China": "China",
   "Kingdom of the Netherlands": "Netherlands",
-  "Czech Republic": "Czechia",
+  Czechia: "Czech Republic",
   Türkiye: "Turkey",
 };
 
