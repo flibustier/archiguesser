@@ -161,7 +161,14 @@ Any other website works too, but only gives the name and the pictures. Add
 
 #### Keeping the sources
 
-`deno task compress 1645` (several days are possible) turns the large JPEG and
-PNG files of `sources/1645/` into AVIF, about three to five times lighter, with
-all their pixels. Each copy is checked before its original goes to the trash;
-`--dry-run` only shows the gain. `convert` and `credits` read AVIF too.
+`deno task compress 1645` (several days are possible) makes the large JPEG and
+PNG files of `sources/1645/` lighter, once the six pictures are chosen:
+
+- the six become JPEG XL without any loss, about 15 % lighter:
+  `djxl 1.name.jpg.jxl 1.name.jpg` gives the original file back;
+- the others become AVIF, about three to five times lighter, with all their
+  pixels but a small loss that is not visible.
+
+Each copy is checked before its original goes to the trash; `--dry-run` only
+shows the gain. `convert` and `credits` read both formats. It needs
+ImageMagick and `brew install jpeg-xl`.

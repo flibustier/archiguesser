@@ -76,7 +76,7 @@ propose: ## Prepare a day from Wikidata: make propose Q=<Wikidata id or Wikipedi
 	deno task propose "$(Q)" $(if $(CREDITS),--credits "$(CREDITS)")
 
 .PHONY: compress
-compress: ## Make the sources of a day much lighter (AVIF): make compress DAY=<n>
+compress: ## Make the sources of a day much lighter: make compress DAY=<n>
 	@test -n "$(DAY)" || { echo "Usage: make compress DAY=<n>"; exit 1; }
 	deno task compress $(DAY)
 

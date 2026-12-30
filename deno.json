@@ -10,7 +10,7 @@
     "replay": "deno run --allow-run --allow-write --allow-read --allow-sys --allow-env scripts/replay.ts",
     "add": "deno run --allow-write --allow-read --allow-sys --allow-env scripts/add.ts",
     "superadd": "deno run --allow-read --allow-write=src/assets/data.json,sources --allow-sys --allow-env --allow-net --allow-run=node scripts/superadd.ts",
-    "compress": "deno run --allow-read --allow-write=sources --allow-run=magick,trash --allow-env scripts/compress.ts",
+    "compress": "deno run --allow-read --allow-write=sources --allow-run=magick,cjxl,djxl,trash --allow-env scripts/compress.ts",
     "propose": "deno run --allow-read --allow-write=src/assets/data.json,sources --allow-sys --allow-env --allow-net=www.wikidata.org,*.wikimedia.org,*.wikipedia.org scripts/propose.ts",
     "credits": "deno run --allow-read --allow-write=src/assets/data.json --allow-sys --allow-env scripts/credits.ts"
   }
