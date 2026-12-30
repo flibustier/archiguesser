@@ -11578,5 +11578,21 @@
       "https://www.archdaily.com/1186819/shanghai-grand-opera-house-snohetta"
     ],
     "categories": ["concert hall"]
+  },
+  {
+    "answer": "KAI - Water Culture House / Kengo Kuma and Associates / Copenhagen, Denmark",
+    "days": [1648],
+    "copyrights": [
+      {
+        "1": "Filip Gielda",
+        "4": "Filip Gielda",
+        "*": "Rasmus Hjortshøj"
+      }
+    ],
+    "years": "2026",
+    "links": [
+      "https://www.archdaily.com/1189767/kai-water-culture-house-kengo-kuma-and-associates"
+    ],
+    "categories": ["cultural", "aquatic"]
   }
 ]
