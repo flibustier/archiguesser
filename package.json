@@ -24,7 +24,7 @@
     "vue": "3.5.48"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.0",
+    "@playwright/test": "1.66.1",
     "@sentry/cli": "4.9.0",
     "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.2",
