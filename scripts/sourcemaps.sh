@@ -36,11 +36,14 @@ if [ -z "$SENTRY_AUTH_TOKEN" ]; then
   exit 0
 fi
 
+# The address goes in SENTRY_URL, not in --url: sentry-cli 4 ties the token to
+# the host of SENTRY_URL (sentry.io by default) and refuses any other one
+SENTRY_URL=https://bug.cracking.ovh/
 SENTRY_DISABLE_UPDATE_CHECK=1
-export SENTRY_AUTH_TOKEN SENTRY_DISABLE_UPDATE_CHECK
+export SENTRY_AUTH_TOKEN SENTRY_URL SENTRY_DISABLE_UPDATE_CHECK
 
 # Bugsink has no organisations: --org is required by sentry-cli but ignored
 if ! $cli sourcemaps inject dist/assets ||
-  ! $cli --url https://bug.cracking.ovh/ sourcemaps --org bugsinkhasnoorgs --project archiguesser upload dist/assets; then
+  ! $cli sourcemaps --org bugsinkhasnoorgs --project archiguesser upload dist/assets; then
   warn "sending to Bugsink failed (see above)"
 fi
