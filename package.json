@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
-    "@sentry/cli": "3.8.4",
+    "@sentry/cli": "4.9.0",
     "@types/node": "26.6.12",
     "@vitejs/plugin-vue": "6.1.2",
     "@vue/eslint-config-prettier": "10.2.0",
